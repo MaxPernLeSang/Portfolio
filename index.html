@@ -19,7 +19,7 @@
   <link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="accueil au-debut" data-page="accueil">
+<body class="accueil" data-page="accueil">
 
   <header class="entete">
     <a class="nom" href="index.html">Maxime Périgny</a>
@@ -35,39 +35,30 @@
     la couverture, le titre et le type du projet dans projets.js.
   -->
   <main>
-    <section class="plan">
-      <div class="cadre ouverture">
-        <h1>Maxime Périgny</h1>
-        <p>Vidéaste et photographe</p>
-        <span class="indice">Faites défiler</span>
-      </div>
-    </section>
+    <h1 class="visuel-seul">Maxime Périgny, vidéaste et photographe à La Rosière</h1>
 
     <section class="plan">
       <div class="cadre">
-        <video class="bobine" muted loop playsinline preload="none" aria-label="Extraits de mes vidéos" style="transform: scaleX(-1);">
-          <source src="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771170588/DIVAN_h6wunq.mp4" type="video/mp4">
-        </video>
-        <video class="bobine-verticale" muted loop playsinline preload="none" aria-label="Extraits de mes vidéos" style="transform: scaleX(-1);">
-          <source src="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771173064/Divan_vertical_iubkjl.mp4" type="video/mp4">
-        </video>
+        <figure class="image-plan">
+          <video class="bobine" muted loop playsinline preload="none" poster="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771170588/DIVAN_h6wunq.jpg" aria-label="Extraits de mes vidéos" style="transform: scaleX(-1);">
+            <source src="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771170588/DIVAN_h6wunq.mp4" type="video/mp4">
+          </video>
+          <video class="bobine-verticale" muted loop playsinline preload="none" poster="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771173064/Divan_vertical_iubkjl.jpg" aria-label="Extraits de mes vidéos" style="transform: scaleX(-1);">
+            <source src="https://res.cloudinary.com/dtwelbtjt/video/upload/v1771173064/Divan_vertical_iubkjl.mp4" type="video/mp4">
+          </video>
+          <figcaption class="legende"><span class="role">Vidéaste et photographe</span><span>La Rosière, Savoie</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="plan"><div class="cadre"><p class="phrase">Amos, Abitibi. 48° Nord.</p></div></section>
-
-    <section class="plan"><div class="cadre"><p class="phrase">Scotché à l'ordinateur, les pieds dans la boue.</p></div></section>
-
-    <section class="plan"><div class="cadre"><p class="phrase">Maîtrise en création numérique à l'UQAT. Assistant technique au SPUFAD.</p></div></section>
-
-    <section class="plan" data-projet="davinci"><div class="cadre"></div></section>
-
-    <section class="plan"><div class="cadre"><p class="phrase">Aujourd'hui, créateur de contenu à La Rosière, en Savoie.</p></div></section>
-
     <section class="plan" data-projet="equipe-de-france"><div class="cadre"></div></section>
-    <section class="plan" data-projet="explore-savoie"><div class="cadre"></div></section>
+    <section class="plan" data-projet="trail-blanc-2026"><div class="cadre"></div></section>
     <section class="plan" data-projet="tour-de-l-avenir-2025"><div class="cadre"></div></section>
+    <section class="plan" data-projet="last-man-riding"><div class="cadre"></div></section>
+    <section class="plan" data-projet="explore-savoie"><div class="cadre"></div></section>
+    <section class="plan" data-projet="freeride-qualifier-2026"><div class="cadre"></div></section>
     <section class="plan" data-projet="matins-nostalgie"><div class="cadre"></div></section>
+    <section class="plan" data-projet="davinci"><div class="cadre"></div></section>
 
     <section class="plan">
       <div class="cadre"><a class="phrase lien" href="projects.html" data-compte>Voir tous les projets</a></div>
@@ -75,7 +66,7 @@
 
     <section class="plan fin">
       <div class="cadre">
-        <h2 class="phrase">Un projet&#8239;? Écrivez-moi.</h2>
+        <h2 class="phrase">Contact</h2>
         <a class="courriel lien" href="mailto:maxime.perigny.50@gmail.com">maxime.perigny.50@gmail.com</a>
         <p class="liens-contact">
           <button class="copier" type="button" data-texte="maxime.perigny.50@gmail.com">Copier l'adresse</button>

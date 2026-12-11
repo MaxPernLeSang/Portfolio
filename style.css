@@ -56,7 +56,6 @@ img.absente { visibility: hidden; }
 .entete a:hover, .entete a[aria-current="page"] { color: var(--blanc); }
 .entete .nom { color: var(--blanc); }
 .accueil .entete { position: fixed; }
-.au-debut .entete .nom { opacity: 0; pointer-events: none; }
 
 /* Pied de page */
 .pied { display: flex; justify-content: space-between; gap: 24px; padding: 40px var(--gouttiere-d) calc(var(--bas) + 32px) var(--gouttiere-g); font-size: var(--t-petit); color: var(--gris); }
@@ -66,7 +65,7 @@ img.absente { visibility: hidden; }
 .plan { position: relative; }
 .cadre > a.phrase, .cadre > .courriel { justify-self: start; }
 .cadre { position: relative; min-height: 100svh; display: grid; align-content: center; padding: calc(var(--haut) + 88px) var(--gouttiere-d) calc(var(--bas) + 72px) var(--gouttiere-g); }
-.film .plan { height: 125svh; }
+.film .plan { height: 110svh; }
 .film .cadre { position: fixed; inset: 0; opacity: 0; visibility: hidden; }
 .film .cadre.visible { visibility: visible; }
 
@@ -81,12 +80,13 @@ img.absente { visibility: hidden; }
 .legende { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; font-size: var(--t-petit); }
 .legende a { font-size: var(--t-moyen); line-height: 1.25; letter-spacing: -.02em; }
 .legende span { color: var(--gris); }
+.legende .role { font-family: var(--titres); font-weight: 500; font-size: var(--t-moyen); letter-spacing: -.02em; color: var(--blanc); }
 
-.bobine { justify-self: center; width: min(100%, 1400px, calc((100svh - var(--haut) - var(--bas) - 180px) * 16 / 9)); aspect-ratio: 16 / 9; background: #0d0d0d; object-fit: cover; }
+.bobine { justify-self: center; width: min(calc(100vw - var(--gouttiere-g) - var(--gouttiere-d)), 1400px, calc((100svh - var(--haut) - var(--bas) - 230px) * 16 / 9)); aspect-ratio: 16 / 9; background: #0d0d0d; object-fit: cover; }
 .bobine-verticale { display: none; }
 @media (orientation: portrait) and (max-width: 820px) {
   .bobine { display: none; }
-  .bobine-verticale { display: block; justify-self: center; height: calc(100svh - var(--haut) - var(--bas) - 180px); width: auto; aspect-ratio: 9 / 16; max-width: 100%; background: #0d0d0d; object-fit: cover; }
+  .bobine-verticale { display: block; justify-self: center; height: calc(100svh - var(--haut) - var(--bas) - 230px); width: auto; aspect-ratio: 9 / 16; max-width: 100%; background: #0d0d0d; object-fit: cover; }
 }
 
 .fin .phrase { margin-bottom: 28px; }

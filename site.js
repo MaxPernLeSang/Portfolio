@@ -53,7 +53,7 @@
       plans.forEach((plan, i) => {
         const r = plan.getBoundingClientRect();
         const p = (milieu - r.top) / r.height;
-        const o = doux(Math.max(0, Math.min(1, Math.min(p, 1 - p) / 0.2)));
+        const o = doux(Math.max(0, Math.min(1, Math.min(p, 1 - p) / 0.18)));
         const cadre = cadres[i];
         cadre.style.opacity = o.toFixed(3);
         cadre.classList.toggle("visible", o > 0.01);
@@ -61,7 +61,6 @@
           if (o > 0.01 && v.offsetParent !== null) { if (v.paused) v.play().catch(() => {}); }
           else if (!v.paused) v.pause();
         });
-        if (i === 0) document.body.classList.toggle("au-debut", o > 0.05);
       });
     };
     const demander = () => { if (!enAttente) { enAttente = true; requestAnimationFrame(mettreAJour); } };
