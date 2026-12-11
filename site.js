@@ -45,28 +45,52 @@
     const cadres = plans.map((plan) => plan.querySelector(".cadre"));
     document.documentElement.classList.add("film");
 
+    /*
+      Fondu enchaîné : chaque plan est net quand il est au centre de l'écran,
+      puis se dissout dans le suivant (les deux se croisent, comme au montage).
+      La position suit le défilement avec un léger amorti, ce qui lisse les crans
+      de la molette. Le plan qui arrive monte un peu, celui qui part s'éloigne.
+    */
+    const sansAnimation = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const doux = (x) => x * x * (3 - 2 * x);
-    let enAttente = false;
-    const mettreAJour = () => {
-      enAttente = false;
-      const milieu = window.innerHeight / 2;
+    const NET = 0.16;      // part du plan où l'image reste pleinement visible, de chaque côté du centre
+    const FONDU = 0.5;     // longueur du fondu enchaîné, en hauteur de plan
+    const DERIVE = 56;     // déplacement vertical maximal, en pixels
+    let centres = [], hauteur = 1, lisse = window.scrollY, boucle = 0;
+
+    const mesurer = () => {
+      centres = plans.map((plan) => plan.offsetTop + plan.offsetHeight / 2);
+      hauteur = plans[0].offsetHeight || 1;
+    };
+    const peindre = (y) => {
+      const milieu = y + window.innerHeight / 2;
       plans.forEach((plan, i) => {
-        const r = plan.getBoundingClientRect();
-        const p = (milieu - r.top) / r.height;
-        const o = doux(Math.max(0, Math.min(1, Math.min(p, 1 - p) / 0.18)));
+        const d = (centres[i] - milieu) / hauteur;
+        const o = 1 - doux(Math.max(0, Math.min(1, (Math.abs(d) - NET) / FONDU)));
         const cadre = cadres[i];
         cadre.style.opacity = o.toFixed(3);
+        cadre.style.transform = sansAnimation || o < 0.001 ? "" : `translate3d(0, ${(Math.max(-1, Math.min(1, d)) * DERIVE).toFixed(1)}px, 0) scale(${(1 - Math.min(1, Math.abs(d)) * 0.03).toFixed(4)})`;
         cadre.classList.toggle("visible", o > 0.01);
+        if (i === 0) document.body.classList.toggle("au-debut", o > 0.5);
         cadre.querySelectorAll("video").forEach((v) => {
           if (o > 0.01 && v.offsetParent !== null) { if (v.paused) v.play().catch(() => {}); }
           else if (!v.paused) v.pause();
         });
       });
     };
-    const demander = () => { if (!enAttente) { enAttente = true; requestAnimationFrame(mettreAJour); } };
-    window.addEventListener("scroll", demander, { passive: true });
-    window.addEventListener("resize", demander);
-    mettreAJour();
+    const tour = () => {
+      const cible = window.scrollY;
+      lisse = sansAnimation ? cible : lisse + (cible - lisse) * 0.14;
+      if (Math.abs(cible - lisse) < 0.4) lisse = cible;
+      peindre(lisse);
+      boucle = lisse === cible ? 0 : requestAnimationFrame(tour);
+    };
+    const relancer = () => { if (!boucle) boucle = requestAnimationFrame(tour); };
+    window.addEventListener("scroll", relancer, { passive: true });
+    window.addEventListener("resize", () => { mesurer(); lisse = window.scrollY; peindre(lisse); });
+    window.addEventListener("load", () => { mesurer(); relancer(); });
+    mesurer();
+    peindre(lisse);
   }
 
   /* LISTE DES PROJETS, regroupée par année */
