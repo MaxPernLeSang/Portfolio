@@ -11,7 +11,7 @@ projets.js      LA liste des projets : c'est le fichier à modifier
 style.css       Toute la mise en page
 site.js         Le défilement de l'accueil et l'affichage des projets
 img/            Photos allégées pour le web
-fonts/          Police Jost, hébergée sur le site
+fonts/          Polices Unbounded (titres) et Host Grotesk (texte), hébergées sur le site
 outils/         Script pour préparer les photos
 ```
 
