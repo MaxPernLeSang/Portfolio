@@ -1,28 +1,23 @@
 {
   "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/((?!maintenance|api/).*)",
-      "destination": "/maintenance",
-      "permanent": false
-    }
+    { "source": "/story", "destination": "/", "permanent": true },
+    { "source": "/project-:n", "destination": "/projects", "permanent": true },
+    { "source": "/projets/:path*", "destination": "/projects", "permanent": true }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" }
+      ]
+    },
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     }
   ]

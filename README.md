@@ -1,89 +1,52 @@
-# Portfolio - Maxime Périgny
+# Portfolio, Maxime Périgny
 
-## 📁 Structure du projet
+Site statique, sans framework ni étape de build. Fond noir, un seul élément à l'écran à la fois.
 
 ```
-Portfolio/
-├── index.html           ← Page d'accueil
-├── projects.html        ← Liste de tous les projets
-├── contact.html         ← Page contact
-├── styles.css
-├── script.js
-└── projets/
-    ├── projet_1/
-    │   ├── index.html   ← Page détail du projet
-    │   ├── cover.jpg    ← Image principale
-    │   └── photos...    ← Autres images
-    ├── projet_2/
-    │   └── ...
-    └── ...
+index.html      Accueil : une suite de plans qui apparaissent au défilement
+projects.html   Liste des projets, par année
+project.html    Page d'un projet (project.html#identifiant)
+contact.html    Contact
+projets.js      LA liste des projets : c'est le fichier à modifier
+style.css       Toute la mise en page
+site.js         Le défilement de l'accueil et l'affichage des projets
+img/            Photos allégées pour le web
+fonts/          Police Jost, hébergée sur le site
+outils/         Script pour préparer les photos
 ```
 
----
+## Ajouter un projet
 
-## ➕ Ajouter un nouveau projet
+1. Préparer les photos (une photo de 30 Mo passe à environ 300 Ko) :
+   ```bash
+   python3 outils/preparer-images.py ~/Photos/mon-projet/*.jpg
+   ```
+   Les fichiers arrivent dans `img/`.
+2. Dans `projets.js`, copier un bloc existant `{ ... },` et le modifier.
+   L'ordre du fichier est l'ordre d'affichage. Les champs sont expliqués en haut du fichier.
+3. Vérifier en local (voir plus bas), puis pousser.
 
-### 1. Crée le dossier du projet
+Pour une vidéo YouTube, l'ID est la partie après `watch?v=`.
+Pour une vidéo Cloudinary, mettre l'adresse du `.mp4` : l'image d'attente est prise automatiquement.
+
+## Modifier l'accueil
+
+Dans `index.html`, chaque `<section class="plan">` est un plan.
+- Un plan texte : `<p class="phrase">...</p>`
+- Un plan projet : `<section class="plan" data-projet="identifiant">` reprend la couverture et le titre du projet.
+
+Pour réordonner, déplacer les sections.
+
+## Tester en local
 
 ```bash
-mkdir projets/projet_X
+python3 -m http.server 8000
 ```
+puis ouvrir http://localhost:8000
 
-### 2. Copie le template
+## Remettre la page de maintenance
 
-```bash
-cp projets/projet_1/index.html projets/projet_X/
+Ajouter cette redirection au début de `"redirects"` dans `vercel.json` :
+```json
+{ "source": "/((?!maintenance|api/).*)", "destination": "/maintenance", "permanent": false }
 ```
-
-### 3. Personnalise `projets/projet_X/index.html`
-
-- Modifie le `<title>` et la balise `<meta description>`
-- Modifie le `<h1>` avec le nom du projet
-- Ajoute ta description
-- Ajoute tes images (voir ci-dessous)
-
-### 4. Ajoute tes images dans le dossier
-
-```
-projets/projet_X/
-├── index.html
-├── cover.jpg        ← Image principale
-├── photo_1.jpg
-└── photo_2.jpg
-```
-
-Dans `index.html`, utilise :
-```html
-<img src="cover.jpg" alt="Description">
-```
-
-### 5. Ajoute la carte sur `projects.html`
-
-```html
-<a href="projets/projet_X/" class="project-card">
-    <div class="project-thumbnail">
-        <img src="projets/projet_X/cover.jpg" alt="Nom du projet">
-    </div>
-    <div class="project-info">
-        <span class="project-category">CATÉGORIE</span>
-        <h3 class="project-title">Nom du projet</h3>
-        <p class="project-description">Description courte.</p>
-    </div>
-</a>
-```
-
----
-
-## 📝 Catégories
-
-`Vidéo` · `Motion Design` · `Montage` · `Création` · `Court-métrage` · `Clip musical`
-
----
-
-## ✅ Checklist nouveau projet
-
-- [ ] Créer dossier `projets/projet_X/`
-- [ ] Copier et personnaliser `index.html`
-- [ ] Ajouter images dans le dossier
-- [ ] Ajouter carte cliquable sur `projects.html`
-- [ ] Tester les liens
