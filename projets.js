@@ -35,7 +35,7 @@ const PROJETS = [
     couverture: "img/pinch-zoom.jpg",
     alt: "Logo de Pinch Zoom : deux clips de timeline s'écartent d'une tête de lecture, sur fond orangé",
     media: { image: "img/pinch-zoom.jpg" },
-    galerie: ["img/pinch-zoom-palette.jpg", "img/pinch-zoom-symbole.jpg", "img/pinch-zoom-couleurs.jpg"]
+    galerie: ["img/pinch-zoom-palette.jpg"]
   },
   {
     id: "equipe-de-france",
