@@ -111,17 +111,6 @@ const PROJETS = [
     galerie: ["img/dsc05861.jpg", "img/dsc05419.jpg", "img/dsc05715.jpg", "img/dsc05508.jpg", "img/dsc05543.jpg", "img/dsc05398.jpg", "img/dsc05402.jpg", "img/dsc05423.jpg"]
   },
   {
-    id: "last-man-riding",
-    titre: "Last Man Riding",
-    annee: 2025,
-    type: "Récap vidéo",
-    infos: [["Année", "2025"], ["Client", "La Rosière TV"]],
-    texte: "Les meilleurs moments de l'édition 2025 à La Rosière : chutes, style et endurance.",
-    couverture: "https://i.ytimg.com/vi/wraUG-eyWt4/maxresdefault.jpg",
-    media: { youtube: "wraUG-eyWt4" },
-    liens: [["Voir sur YouTube", "https://www.youtube.com/watch?v=wraUG-eyWt4"]]
-  },
-  {
     id: "tennis",
     titre: "Tennis, La Rosière",
     annee: 2025,
