@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/maintenance", "destination": "/", "permanent": false },
     { "source": "/story", "destination": "/", "permanent": true },
     { "source": "/project-:n", "destination": "/projects", "permanent": true },
     { "source": "/projets/:path*", "destination": "/projects", "permanent": true }

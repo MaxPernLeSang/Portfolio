@@ -46,7 +46,9 @@ puis ouvrir http://localhost:8000
 
 ## Remettre la page de maintenance
 
-Ajouter cette redirection au début de `"redirects"` dans `vercel.json` :
+Dans `vercel.json`, dans `"redirects"` :
+1. retirer la ligne qui renvoie `/maintenance` vers `/` ;
+2. ajouter au début celle-ci :
 ```json
 { "source": "/((?!maintenance|api/).*)", "destination": "/maintenance", "permanent": false }
 ```
