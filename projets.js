@@ -30,12 +30,13 @@ const PROJETS = [
     titre: "Pinch Zoom",
     annee: 2026,
     type: "Plugin pour DaVinci Resolve",
-    infos: [["Date", "Décembre 2026"], ["Rôle", "Idée et direction"], ["Développé avec", "Claude"]],
+    infos: [["Date", "Décembre 2026"], ["Rôle", "Idée et direction"], ["Développé avec", "Claude"], ["Pour", "Mac Apple Silicon, macOS 12 ou plus"], ["Installation", "Au premier lancement, l'autoriser dans Réglages Système > Confidentialité et sécurité, puis lui donner l'accès Accessibilité"]],
     texte: "Une petite app Mac qui ajoute le pinch-to-zoom du trackpad à la timeline de DaVinci Resolve, comme dans Final Cut. La vitesse se règle depuis une palette, dans le menu de Resolve.",
     couverture: "img/pinch-zoom.jpg",
     alt: "Logo de Pinch Zoom : deux clips de timeline s'écartent d'une tête de lecture, sur fond orangé",
     media: { image: "img/pinch-zoom.jpg" },
-    galerie: ["img/pinch-zoom-palette.jpg"]
+    galerie: ["img/pinch-zoom-palette.jpg"],
+    liens: [["Télécharger pour Mac (.zip, 68 Ko)", "telechargements/Resolve-Pinch-Zoom-1.0.zip"]]
   },
   {
     id: "equipe-de-france",

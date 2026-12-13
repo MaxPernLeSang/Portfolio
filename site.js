@@ -162,7 +162,7 @@
           <div>
             <h1>${echapper(p.titre)}</h1>
             <p class="texte">${echapper(p.texte)}</p>
-            ${p.liens ? `<p class="liens">${p.liens.map(([t, u]) => `<a class="lien" href="${echapper(u)}" target="_blank" rel="noopener">${echapper(t)}</a>`).join("")}</p>` : ""}
+            ${p.liens ? `<p class="liens">${p.liens.map(([t, u]) => `<a class="lien" href="${echapper(u)}" ${/\.(zip|dmg)$/i.test(u) ? "download" : 'target="_blank" rel="noopener"'}>${echapper(t)}</a>`).join("")}</p>` : ""}
           </div>
           <dl>${(p.infos || []).map(([d, v]) => `<dt>${echapper(d)}</dt><dd>${echapper(v)}</dd>`).join("")}</dl>
         </div>
