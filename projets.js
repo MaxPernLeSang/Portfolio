@@ -38,17 +38,6 @@ const PROJETS = [
     galerie: ["img/pinch-zoom-palette.jpg", "img/pinch-zoom-symbole.jpg", "img/pinch-zoom-couleurs.jpg"]
   },
   {
-    id: "fin-de-saison-2026",
-    titre: "Fin de saison, La Rosière",
-    annee: 2026,
-    type: "Vidéo pour les réseaux",
-    infos: [["Année", "2026"], ["Rôle", "Vidéaste, montage"], ["Client", "La Rosière"]],
-    texte: "La vidéo de clôture de l'hiver : on retrouve le dernier skieur de la saison, et on donne rendez-vous pour l'été.",
-    couverture: "https://res.cloudinary.com/dtwelbtjt/video/upload/v1777920765/On_a_trouve%CC%81_le_dernier_skieur_de_la_saison_Et_on_vous_donne_de%CC%81ja%CC%80_rendez-vous_le_27-06_pour_pas_buam0l.jpg",
-    media: { video: "https://res.cloudinary.com/dtwelbtjt/video/upload/v1777920765/On_a_trouve%CC%81_le_dernier_skieur_de_la_saison_Et_on_vous_donne_de%CC%81ja%CC%80_rendez-vous_le_27-06_pour_pas_buam0l.mp4" },
-    liens: [["Voir sur Instagram", "https://www.instagram.com/p/DXRvruFBJb7/"]]
-  },
-  {
     id: "equipe-de-france",
     titre: "Équipe de France",
     annee: 2026,
@@ -73,28 +62,6 @@ const PROJETS = [
     liens: [["Voir sur YouTube", "https://www.youtube.com/watch?v=YR2tEMqG_XM"]]
   },
   {
-    id: "trail-blanc-2026",
-    titre: "Trail Blanc La Rosière",
-    annee: 2026,
-    type: "Récap vidéo",
-    infos: [["Année", "2026"], ["Client", "La Rosière TV"]],
-    texte: "Le trail d'hiver de la station : 5, 10 et 20 km sur des sentiers enneigés, entre passages roulants et sections techniques.",
-    couverture: "https://i.ytimg.com/vi/wIfZ9nyZeyE/maxresdefault.jpg",
-    media: { youtube: "wIfZ9nyZeyE" },
-    liens: [["Voir sur YouTube", "https://www.youtube.com/watch?v=wIfZ9nyZeyE"]]
-  },
-  {
-    id: "coucou-la-rosiere",
-    titre: "Coucou La Rosière",
-    annee: 2026,
-    type: "Websérie",
-    infos: [["Année", "2026"], ["Rôle", "Montage de certains épisodes"], ["Client", "Office de Tourisme de La Rosière"]],
-    texte: "Une websérie qui répond, sur le terrain, aux questions que les visiteurs se posent sur la station.",
-    couverture: "https://i.ytimg.com/vi/1dzWt-Lpazg/hqdefault.jpg",
-    media: { youtube: "1dzWt-Lpazg" },
-    liens: [["Voir la playlist", "https://youtube.com/playlist?list=PLpfTe4TMtOb6Gc78HHqN_CNoQy7m0mUf0"]]
-  },
-  {
     id: "explore-savoie",
     titre: "Explore Savoie, La Rosière",
     annee: 2025,
@@ -106,19 +73,6 @@ const PROJETS = [
     media: { image: "img/explore-savoie-0-10.jpg" },
     galerie: ["img/explore-savoie-0-04.jpg", "img/explore-savoie-0-05.jpg", "img/explore-savoie-0-06.jpg", "img/explore-savoie-0-07.jpg"],
     liens: [["Voir sur Instagram", "https://www.instagram.com/p/DUae6VzjM4x/"]]
-  },
-  {
-    id: "matins-nostalgie",
-    titre: "Les Matins Nostalgie",
-    annee: 2025,
-    type: "Photographie",
-    infos: [["Date", "Janvier 2025"], ["Client", "La Rosière et Nostalgie"]],
-    texte: "Deux matinales de Philippe et Sandy en direct de la station, de 6 h à 10 h : invités, tubes et glisse.",
-    couverture: "img/dsc05358.jpg",
-    alt: "Studio radio Nostalgie installé à la station, horloge du direct à 08:39",
-    media: { image: "img/dsc05331.jpg" },
-    galerie: ["img/dsc05358.jpg", "img/dsc05333.jpg", "img/dsc05407.jpg", "img/dsc05366.jpg"],
-    liens: [["Voir sur Instagram", "https://www.instagram.com/p/DTuiAOXjNbM/"]]
   },
   {
     id: "site-officiel-la-rosiere",
