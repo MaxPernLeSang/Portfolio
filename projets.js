@@ -30,7 +30,7 @@ const PROJETS = [
     titre: "Pinch Zoom",
     annee: 2026,
     type: "Plugin pour DaVinci Resolve",
-    infos: [["Date", "Décembre 2026"], ["Rôle", "Idée et direction"], ["Pour", "Mac avec trackpad, macOS 12 ou plus, DaVinci Resolve"], ["Installation", "Glisser l'app dans Applications, l'autoriser au premier lancement dans Réglages Système > Confidentialité et sécurité, puis activer l'accès Accessibilité"]],
+    infos: [["Date", "Décembre 2026"], ["Rôle", "Idée et direction"], ["Pour", "Mac avec trackpad, macOS 12 ou plus, DaVinci Resolve"], ["Installation", "Glisser l'app dans Applications, puis activer l'accès Accessibilité au premier lancement"]],
     texte: "Une petite app Mac qui ajoute le pinch-to-zoom du trackpad à la timeline de DaVinci Resolve, comme dans Final Cut. La vitesse se règle depuis une palette, dans le menu de Resolve.",
     couverture: "img/pinch-zoom.jpg",
     alt: "Logo de Pinch Zoom : deux clips de timeline s'écartent d'une tête de lecture, sur fond orangé",
