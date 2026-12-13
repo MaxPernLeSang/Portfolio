@@ -42,6 +42,10 @@
           <a href="${lienProjet(p)}" tabindex="-1"><img src="${echapper(p.couverture)}" alt="${echapper(p.alt || p.titre)}" decoding="async"></a>
           <figcaption class="legende"><a href="${lienProjet(p)}">${echapper(p.titre)}</a><span>${echapper(p.type)}, ${p.annee}</span></figcaption>
         </figure>`;
+      /* Le format de l'image (portrait, paysage) sert à la mettre à la plus grande taille qui tient à l'écran */
+      const img = plan.querySelector("img");
+      const format = () => { if (img.naturalWidth) img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(4)); };
+      if (img.complete) format(); else img.addEventListener("load", format);
     });
     const compte = document.querySelector("[data-compte]");
     if (compte && projets.length) compte.textContent = `Voir les ${projets.length} projets`;
