@@ -86,6 +86,12 @@ img.absente { visibility: hidden; }
 
 .bobine { justify-self: center; width: min(calc(100vw - var(--gouttiere-g) - var(--gouttiere-d)), 1400px, calc((100svh - var(--haut) - var(--bas) - 230px) * 16 / 9)); aspect-ratio: 16 / 9; background: #0d0d0d; object-fit: cover; }
 .bobine-verticale { display: none; }
+.showreel-attente { justify-self: center; width: min(calc(100vw - var(--gouttiere-g) - var(--gouttiere-d)), 1400px, calc((100svh - var(--haut) - var(--bas) - 230px) * 16 / 9)); aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 10px; border: 1px solid var(--trait); background: #060606; text-align: center; }
+.showreel-attente span { font-family: var(--titres); font-weight: 500; font-size: var(--t-grand); letter-spacing: -.035em; line-height: 1; }
+.showreel-attente small { font-size: var(--t-petit); color: var(--gris); display: flex; align-items: center; gap: 10px; }
+.showreel-attente small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d23b2e; animation: rec 1.6s ease-in-out infinite; }
+@keyframes rec { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .showreel-attente small::before { animation: none; } }
 @media (orientation: portrait) and (max-width: 820px) {
   .bobine { display: none; }
   .bobine-verticale { display: block; justify-self: center; height: calc(100svh - var(--haut) - var(--bas) - 230px); width: auto; aspect-ratio: 9 / 16; max-width: 100%; background: #0d0d0d; object-fit: cover; }
