@@ -99,18 +99,6 @@ const PROJETS = [
     liens: [["Voir le reel sur Instagram", "https://www.instagram.com/p/DRg9kC3jLbK/"]]
   },
   {
-    id: "vue-drone",
-    titre: "Vue drone, La Rosière",
-    annee: 2025,
-    type: "Reel Instagram",
-    infos: [["Date", "Octobre 2025"], ["Client", "La Rosière"]],
-    texte: "Le village sous la première neige, filmé au drone en début de saison.",
-    couverture: "img/drone.jpg",
-    alt: "Chalet enneigé sous un ciel bleu, vu du drone",
-    media: { image: "img/drone.jpg", vertical: true },
-    liens: [["Voir le reel sur Instagram", "https://www.instagram.com/p/DQbXCKjDFbG/"]]
-  },
-  {
     id: "tour-de-l-avenir-2025",
     titre: "Tour de l'Avenir 2025",
     annee: 2025,
