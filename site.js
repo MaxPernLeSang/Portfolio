@@ -29,6 +29,11 @@
 
   /* ACCUEIL : remplit les plans « projet », puis fait défiler le film */
   if (page === "accueil") {
+    const recents = document.querySelector("[data-recents]");
+    if (recents) {
+      const n = parseInt(recents.dataset.recents, 10) || 8;
+      recents.outerHTML = projets.slice(0, n).map((p) => `<section class="plan" data-projet="${echapper(p.id)}"><div class="cadre"></div></section>`).join("");
+    }
     document.querySelectorAll("[data-projet]").forEach((plan) => {
       const p = projets.find((x) => x.id === plan.dataset.projet);
       if (!p) { plan.remove(); return; }

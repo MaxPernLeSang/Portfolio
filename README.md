@@ -31,11 +31,11 @@ Pour une vidéo Cloudinary, mettre l'adresse du `.mp4` : l'image d'attente est p
 
 ## Modifier l'accueil
 
-Dans `index.html`, chaque `<section class="plan">` est un plan.
-- Un plan texte : `<p class="phrase">...</p>`
-- Un plan projet : `<section class="plan" data-projet="identifiant">` reprend la couverture et le titre du projet.
+L'accueil montre ton nom, la vidéo de démo, puis les 8 projets les plus récents,
+c'est-à-dire les 8 premiers de `projets.js`. Un nouveau projet ajouté en haut du
+fichier apparaît donc tout seul sur l'accueil.
 
-Pour réordonner, déplacer les sections.
+Pour en montrer plus ou moins, change le chiffre de `data-recents="8"` dans `index.html`.
 
 ## Tester en local
 

@@ -31,8 +31,7 @@
 
   <!--
     L'accueil est une suite de plans : un seul s'affiche à la fois.
-    Pour réordonner, déplacer les <section>. Un plan data-projet="..." reprend
-    la couverture, le titre et le type du projet dans projets.js.
+    Les projets affichés sont les plus récents : ceux du haut de projets.js.
   -->
   <main>
     <section class="plan">
@@ -55,14 +54,9 @@
       </div>
     </section>
 
-    <section class="plan" data-projet="equipe-de-france"><div class="cadre"></div></section>
-    <section class="plan" data-projet="trail-blanc-2026"><div class="cadre"></div></section>
-    <section class="plan" data-projet="tour-de-l-avenir-2025"><div class="cadre"></div></section>
-    <section class="plan" data-projet="last-man-riding"><div class="cadre"></div></section>
-    <section class="plan" data-projet="explore-savoie"><div class="cadre"></div></section>
-    <section class="plan" data-projet="freeride-qualifier-2026"><div class="cadre"></div></section>
-    <section class="plan" data-projet="matins-nostalgie"><div class="cadre"></div></section>
-    <section class="plan" data-projet="davinci"><div class="cadre"></div></section>
+    <!-- Ici s'insèrent automatiquement les 8 projets les plus récents de projets.js,
+         dans l'ordre du fichier. Changer le chiffre pour en montrer plus ou moins. -->
+    <div data-recents="8"></div>
 
     <section class="plan">
       <div class="cadre"><a class="phrase lien" href="projects.html" data-compte>Voir tous les projets</a></div>
